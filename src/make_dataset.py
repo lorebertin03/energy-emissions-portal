@@ -6,7 +6,7 @@ import pandas as pd
 
 def build_dataset():
     """Import the data, select the columns and save final database"""
-    db_dir = Path("../data/processed")
+    db_dir = Path(__file__).resolve().parent.parent / "data" / "processed"
     db_dir.mkdir(parents=True, exist_ok=True)
     db_path = db_dir / "owid_energy.db"
 
@@ -94,7 +94,7 @@ def build_dataset():
                 c.share_global_cumulative_co2,
                 c.total_ghg,
                 -- Energy sources
-                e.biofuel_energy_twh,
+                e.biofuels_energy_twh,
                 e.coal_energy_twh,
                 e.gas_energy_twh,
                 e.hydro_energy_twh,
