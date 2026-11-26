@@ -217,7 +217,6 @@ def main():
                 "coal_energy_twh",
                 "gas_energy_twh",
                 "hydro_energy_twh",
-                "low_carbon_energy_per_capita_kwh",
                 "nuclear_energy_twh",
                 "oil_energy_twh",
                 "other_renewables_including_bioenergy_energy_twh",
