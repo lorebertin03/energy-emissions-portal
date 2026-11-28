@@ -1,6 +1,6 @@
 # 🌍 Global Energy Transition & Emissions Portal
 
-An interactive Data Visualization web application built with **Python** (**Pandas**, **Streamlit**, **Plotly**, and **SQLite** modules) to explore national and regional trends in energy consumption, economic decoupling, and greenhouse gasses (CO₂ and total GHG) emissions.
+An interactive Data Visualization web application built with **Python** (**Pandas**, **Streamlit**, **Plotly**, **NumPy**, **SciPy**, and **SQLite** modules) to explore national and regional trends in energy consumption, economic decoupling, and greenhouse gasses (CO₂ and total GHG) emissions.
 
 ---
 
@@ -17,7 +17,7 @@ An interactive Data Visualization web application built with **Python** (**Panda
   1. **Energy Mix:** Stacked area chart across 9 individual energy sources (`Coal`, `Oil`, `Natural Gas`, `Nuclear`, `Hydropower`, `Wind`, `Solar`, `Biofuels`, and `Other Renewables & Bioenergy`), with a toggle between absolute consumption (**TWh**) and percentage breakdown (**100%**). The accompanying table also computes fossil fuel, renewable, and low-carbon share aggregates.
   2. **Economic Decoupling (GDP vs. Emissions):** Indexed comparison (**Base Year = 100**) tracking real GDP per Capita (PPP) against CO₂ per Capita and, when at least 5 positive observations exist, total GHG per Capita (CO₂eq).
   3. **Historical CO₂ & GHG Emissions:** Dual-axis chart combining annual CO₂ emissions (Mt) - with an optional **Total GHG (Mt CO₂eq)** overlay - and per capita CO₂ emissions (t/person), alongside cumulative emissions and global share metrics in the table.
-
+* **Forecast Projections**: For each chart, an optional checkbox includes or excludes forecast projections from 5 to 15 years.
 ---
 
 ## Relational Database Architecture (SQLite)
@@ -42,6 +42,8 @@ The portal queries a normalized local **SQLite** database (`data/processed/owid_
   * **Tab 1 (Energy Mix):** Verifies that at least one non-zero value exists across the 9 energy source columns; otherwise displays an informational notice (`st.info`) that such value does not exist.
   * **Tab 2 (Decoupling):** Filters strictly positive `gdp_per_capita` and `co2_per_capita` observations (requiring at least 5 joint records) to ensure mathematically valid Base-100 indexing; otherwise displays a warning (`st.warning`).
   * **Tab 3 (Emissions):** Checks for valid `co2` and `co2_per_capita` records and displays a warning (`st.warning`) when unavailable.
+* **Stripping Unreasonable Predictions:** Takes to 0 every forecast minimum which is negative (except CO₂ where Land-Use change could take to net negative CO₂ emissions).
+
 
 ---
 
@@ -124,3 +126,4 @@ The portal will open locally at `http://localhost:8501`.
 * **Visualization:** Plotly (`plotly.graph_objects`, `plotly.subplots`)
 * **Data Manipulation:** Pandas
 * **Database:** SQLite (`sqlite3` standard library)
+* **Statistics:** NumPY, SciPy

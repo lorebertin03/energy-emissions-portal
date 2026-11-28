@@ -175,6 +175,23 @@ def main():
     )
 
     st.sidebar.markdown("---")
+    show_forecast = st.sidebar.toggle(
+        "📈 Show Trend Forecast",
+        value=False,
+        help="Extrapolate the last 10 available years forward using SciPy linear regression.",
+    )
+    forecast_years = (
+        st.sidebar.slider(
+            "Forecast Horizon (Years):",
+            min_value=5,
+            max_value=15,
+            value=10,
+        )
+        if show_forecast
+        else 10
+    )
+
+    st.sidebar.markdown("---")
     st.sidebar.caption(
         "📊 **Data Sources:** Our World in Data (OWID [Energy](https://github.com/owid/energy-data) & [CO₂](https://github.com/owid/co2-data) Catalogs)."
     )
@@ -202,6 +219,12 @@ def main():
     kpi4.metric("⚡ Low-Carbon Energy / Capita", lowc_val, lowc_yr, delta_color="off")
 
     st.markdown("---")
+    if show_forecast:
+        st.caption(
+            f"📈 *Forecast mode enabled (+{forecast_years} years): dashed projections are OLS linear "
+            "extrapolations fitted on the last 10 available years. "
+            "They illustrate recent momentum, not policy or macroeconomic forecasts.*"
+        )
 
     # 3 tab sections
     tab_mix, tab_decoupling, tab_co2 = st.tabs([
@@ -232,7 +255,13 @@ def main():
             with col_opt2:
                 percentage_mix = st.toggle("Show as percentage (100%)", value=False)
 
-            fig_mix = plot_energy_mix(df_mix_valid, selected_country, perc_mix=percentage_mix)
+            fig_mix = plot_energy_mix(
+                df_mix_valid,
+                selected_country,
+                perc_mix=percentage_mix,
+                show_forecast=show_forecast,
+                forecast_years=forecast_years,
+            )
             st.plotly_chart(fig_mix, width="stretch")
 
             st.subheader("📋 Data Table - Energy Mix (TWh, % & kWh/capita for low-carbon sources)")
@@ -276,6 +305,8 @@ def main():
                 selected_country,
                 actual_base_year,
                 include_ghg=has_ghg,
+                show_forecast=show_forecast,
+                forecast_years=forecast_years,
             )
             st.plotly_chart(fig_dec, width="stretch")
 
@@ -305,7 +336,13 @@ def main():
             with col_c2:
                 show_ghg = st.toggle("Overlay Total GHG (Mt CO₂e)", value=False)
 
-            fig_co2 = plot_co2_trend(df_co2_valid, selected_country, show_ghg=show_ghg)
+            fig_co2 = plot_co2_trend(
+                df_co2_valid,
+                selected_country,
+                show_ghg=show_ghg,
+                show_forecast=show_forecast,
+                forecast_years=forecast_years,
+            )
             st.plotly_chart(fig_co2, width="stretch")
 
             st.subheader("📋 Data Table - Historical CO₂ & GHG Emissions Series")
