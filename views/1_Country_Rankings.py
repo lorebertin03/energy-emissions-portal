@@ -1,5 +1,4 @@
 import pandas as pd
-import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -9,6 +8,7 @@ from src.scoring import (
     compute_energy_transition_ranking,
     load_all_countries_data,
 )
+
 
 @st.cache_data
 def get_cached_all_countries() -> pd.DataFrame:
@@ -279,7 +279,7 @@ def main():
             with c_left:
                 fig_bar = plot_top_bottom_bar(
                     rank_en,
-                    title=f"Energy Transition Score - Top 15",
+                    title="Energy Transition Score - Top 15",
                     mode="Top 15",
                     highlight_country=highlight_country,
                 )
@@ -288,7 +288,7 @@ def main():
             with c_right:
                 fig_bar = plot_top_bottom_bar(
                     rank_en,
-                    title=f"Energy Transition Score - Bottom 15",
+                    title="Energy Transition Score - Bottom 15",
                     mode="Bottom 15",
                     highlight_country=highlight_country,
                 )
@@ -395,7 +395,7 @@ def main():
             with c_left:
                 fig_bar_dec = plot_top_bottom_bar(
                     rank_dec,
-                    title=f"Decarbonization & Decoupling Score - Top 15",
+                    title="Decarbonization & Decoupling Score - Top 15",
                     mode="Top 15",
                     highlight_country=highlight_country,
                 )
@@ -404,7 +404,7 @@ def main():
             with c_right:
                 fig_bar_dec = plot_top_bottom_bar(
                     rank_dec,
-                    title=f"Decarbonization & Decoupling Score - Bottom 15",
+                    title="Decarbonization & Decoupling Score - Bottom 15",
                     mode="Bottom 15",
                     highlight_country=highlight_country,
                 )
