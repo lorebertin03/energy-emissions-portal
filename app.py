@@ -178,7 +178,7 @@ def main():
     show_forecast = st.sidebar.toggle(
         "📈 Show Trend Forecast",
         value=False,
-        help="Extrapolate the last 10 available years forward using SciPy linear regression.",
+        help="Extrapolate the last 10 available years forward using linear regression.",
     )
     forecast_years = (
         st.sidebar.slider(
@@ -354,5 +354,8 @@ def main():
             )
 
 
-if __name__ == "__main__":
-    main()
+pg = st.navigation([
+    st.Page(main, title="Country Profile", icon="🌍", default=True),
+    st.Page("views/1_Country_Rankings.py", title="Country Rankings", icon="🏆"),
+])
+pg.run()
