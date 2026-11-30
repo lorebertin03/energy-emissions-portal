@@ -88,6 +88,8 @@ All datasets are programmatically ingested from the official **Our World in Data
 
 ```text
 energy-emissions-portal/
+├── .streamlit/
+│   └── config.toml               # Enforces light theme configuration
 ├── app.py                        # Main Streamlit page: country profile & SQLite queries
 ├── views/
 │   └── 1_Country_Rankings.py     # Country rankings page
